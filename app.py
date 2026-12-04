@@ -15,7 +15,7 @@ WEIGHTS_REPO = "muhamedkhaleed/egyptian-plate-reader"
 
 @st.cache_resource(show_spinner="Downloading model weights, one time only...")
 def weights_path() -> str:
-    return hf_hub_download(WEIGHTS_REPO, "best.pt")
+    return hf_hub_download(WEIGHTS_REPO, "best.pt", local_dir="/tmp/w")
 
 
 def read_plate(pil_image):
