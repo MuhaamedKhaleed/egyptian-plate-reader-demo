@@ -27,7 +27,7 @@ def read_plate(pil_image):
         sys.executable, "-m", "egypt_plate_ocr",
         "--image", str(in_path),
         "--weights", weights_path(),
-        "--confidence", "0.25",
+        "--confidence", "0.25", "--char-source", "frame", "--no-plate", "whole_frame",
         "--auto-crop", "--char-boxes",
         "--annotate", str(out_path),
     ]
@@ -43,7 +43,7 @@ def read_plate(pil_image):
         return None, "Unexpected output:\n" + proc.stdout[-1500:]
     lines = []
     for i, plate in enumerate(result, 1):
-        if not plate.get("plate_found", True):
+        if not plate.get("plate_found", True) and not plate.get("fallback"):
             lines.append("No plate found in this image.")
             continue
         lines.append(f"Plate {i} - letters: {plate.get('letters', '')}  numbers: {plate.get('numbers', '')}")
