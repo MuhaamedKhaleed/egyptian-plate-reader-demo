@@ -61,6 +61,11 @@ st.caption(
     "Honest limits: trained on the public egypt-plate-merged dataset; published test "
     "numbers overlap training photos, so treat results as indicative, not guaranteed accuracy."
 )
+st.warning(
+    "Works only on photos cropped tight to the plate, like its training data. On whole-car "
+    "photos it usually finds no plate, and on many real-world close-ups it misreads or "
+    "drops characters. Please upload a tight plate crop."
+)
 
 col_up, col_ex = st.columns([3, 1])
 image_bytes = None
