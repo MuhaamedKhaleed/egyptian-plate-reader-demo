@@ -33,10 +33,7 @@ def read_plate(pil_image):
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if proc.returncode != 0:
-        diag = subprocess.run([sys.executable, "-c", "import sys; print(sys.version); import ultralytics"],
-                              capture_output=True, text=True)
-        return None, ("Inference failed:\n" + (proc.stderr or proc.stdout)[-800:]
-                      + "\nDIAG:\n" + (diag.stdout + diag.stderr)[-1500:])
+        return None, "Inference failed:\n" + (proc.stderr or proc.stdout)[-800:]
     try:
         result = json.loads(proc.stdout)
     except json.JSONDecodeError:
